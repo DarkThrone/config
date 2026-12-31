@@ -1,0 +1,59 @@
+# Name, email and signing key live in ~/.gitconfig.local, which is not in git.
+# ./install.sh in the dotfiles repo creates it.
+[include]
+  path = ~/.gitconfig.local
+
+[user]
+# refuse to commit instead of guessing an email from the hostname
+  useConfigOnly = true
+
+[core]
+  editor = nvim
+
+[init]
+  defaultBranch = main
+
+[pager]
+# insanely beautiful diffs
+  diff = diff-so-fancy | less --tabs=4 -RFX
+  show = diff-so-fancy | less --tabs=4 -RFX
+
+[color]
+  ui = auto
+
+[alias]
+  lg = log --graph --pretty=format:"%C(cyan)%h%Creset\\ -%C(yellow)%d%Creset\\ %s\\ %Cgreen(%cr)\\ %C(bold\\ blue)<%an>%Creset" --abbrev-commit
+  ls = log --pretty=format:"%C(yellow)%h%C(magenta)%d\\ %Creset%s%C(cyan)\\ [%cn]" --decorate
+  ll = log --pretty=format:"%C(yellow)%h%C(magenta)%d\\ %Creset%s%C(cyan)\\ [%cn]" --decorate --numstat
+  lnc = log --pretty=format:"%h\\ %s\\ [%cn]"
+  lds = log --pretty=format:"%C(yellow)%h\\ %ad%C(magenta)%d\\ %Creset%s%C(cyan)\\ [%cn]" --decorate --date=short
+  ld = log --pretty=format:"%C(yellow)%h\\ %ad%C(magenta)%d\\ %Creset%s%C(cyan)\\ [%cn]" --decorate --date=relative
+  la = "!git config -l | grep alias | cut -c 7-"
+  dl = "!git ll -1"
+  dlc = "!git rev-parse --verify --quiet HEAD^ >/dev/null && git diff --cached HEAD^ || git diff --cached --root"
+  f = "!git ls-files | rg -i"
+  grep = grep -Ii
+  gr = grep -Ii
+  gra = "!f() { toplevel=$(git rev-parse --show-toplevel) && git -C \"$toplevel\" grep --full-name -In -- \"$1\" | while IFS= read -r line; do printf '%s/%s\\n' \"$toplevel\" \"$line\"; done; }; f"
+  st = status -sb
+  co = checkout
+  enchant = add
+  brew = commit
+  pray = commit
+  bless = init
+  spells = status
+  divine = log
+  necronomicon = log
+  obliterate = reset
+  sacrifice = reset --hard
+  banish = rm
+  exorcise = rm --cached
+  curse = checkout
+  mix = merge
+  conjure = pull
+  cast = pull
+  smite = push --force-with-lease
+  transcend = push
+  runes = show
+  teleport = mv
+  obtain = fetch

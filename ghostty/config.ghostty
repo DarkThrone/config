@@ -1,0 +1,10 @@
+theme = Catppuccin Frappe
+font-family = JetBrainsMono NFM SemiBold
+font-family-bold = JetBrainsMono NFM Bold
+font-size = 16
+background-opacity = 0.5
+background-blur = true
+
+# Left Option sends Alt/Meta (needed for e.g. <M-h/j/k/l> in Neovim);
+# right Option stays macOS-default for typing accented/special characters.
+macos-option-as-alt = left

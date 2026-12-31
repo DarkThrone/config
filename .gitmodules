@@ -1,0 +1,6 @@
+[submodule "agents/agent-factory"]
+	path = agents/agent-factory
+	url = https://github.com/oh-eight/agent-factory.git
+[submodule "agents/local-agent-factory"]
+	path = agents/local-agent-factory
+	url = https://github.com/oh-eight/local-agent-factory.git
